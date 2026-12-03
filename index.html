@@ -181,6 +181,14 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
 .d-co{background:#2f7a2c}.d-sap{background:#c98a0c}.d-het{background:#888}
 
 /* sạp nông sản */
+.quick{background:var(--leafbg);border-radius:18px;padding:18px 20px;margin:22px 0 6px;max-width:760px}
+.quick h3{margin:0 0 4px;font-size:20px}
+.quick .qq{margin:12px 0 0}
+.quick .qq b{display:block;margin-bottom:6px}
+.quick .seg{flex-wrap:wrap}
+.quick .qres{margin-top:14px;padding:14px 16px;background:var(--bg,#fff);border-radius:14px}
+.quick .qres p{margin:4px 0}
+.quick .qres .row{margin-top:10px}
 .chips{display:flex;gap:8px;margin:20px 0;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
 .chip{flex:none;border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px;cursor:pointer;min-height:44px}
 .chip[aria-pressed=true]{background:var(--earth);border-color:var(--earth);color:#fff}
@@ -490,7 +498,7 @@ function layout(){
 <div class="row"><a class="btn" href="#chon">Chọn món đặt trước</a><a class="btn light" href="#hom-nay">Mùa này nhà đang có</a></div></div></div></section>
 <section class="band today" id="hom-nay"><div class="wrap"><span class="eyebrow">Cập nhật theo mùa, theo ngày</span><h2>Mùa này nhà đang có</h2><p style="margin:8px 0 0;max-width:62ch">Nhà có món nào mới bán món đó. Trái tươi chỉ bán khi chín rụng hoặc đã già đạt chuẩn.</p><div class="tgrid" id="tgrid"></div></div></section>
 <section class="band" id="tin-moi" hidden><div class="wrap"><div class="row between"><div><span class="eyebrow">Tin mới từ rẫy</span><h2>Chuyện ở rẫy nhà mình</h2></div><a class="pillbtn" href="#goc-nha-vuon">Xem tất cả tin</a></div><div class="posts" id="newsList" style="margin-top:18px"></div></div></section>
-<section class="band" id="chon"><div class="wrap"><span class="eyebrow">Sạp nông sản</span><h2>Chọn nông sản</h2><p class="lead">Hiện shop nhận <b>đặt trước</b>, chưa thu tiền. Có giấy đăng ký (dự kiến cuối tháng 12), shop báo trước và rang mẻ mới rồi giao. Khi mở bán, shop nhắn từng người xác nhận rồi mới gửi hàng và thu tiền. Giá chưa gồm ship, phí ship shop báo rõ trước khi chốt đơn. Đơn giao trong TP.HCM giảm 50% phí ship.</p><div class="chips" id="chips"></div><div class="cards" id="cards"></div><div class="soon" id="soon"></div></div></section>
+<section class="band" id="chon"><div class="wrap"><span class="eyebrow">Sạp nông sản</span><h2>Chọn nông sản</h2><p class="lead">Hiện shop nhận <b>đặt trước</b>, chưa thu tiền. Có giấy đăng ký (dự kiến cuối tháng 12), shop báo trước và rang mẻ mới rồi giao. Khi có giấy, shop nhắn từng người xác nhận rồi mới gửi hàng và thu tiền. Giá chưa gồm ship, phí ship shop báo rõ trước khi chốt đơn. Đơn giao trong TP.HCM giảm 50% phí ship.</p><div class="quick" id="quick"></div><div class="chips" id="chips"></div><div class="cards" id="cards"></div><div class="soon" id="soon"></div></div></section>
 <section class="band trustb" id="yen-tam"><div class="wrap"><span class="eyebrow">Mua yên tâm</span><h2>Vì sao bạn yên tâm mua ở đây</h2><div class="tgrid2">
 <div class="ti"><span class="ic">${IC.home}</span><div><b>Hàng nhà trồng</b><p>Chỉ bán nông sản rẫy nhà${S.area?" ở "+esc(S.area):""}. ${S.area?`<a href="${esc(mapLink())}" target="_blank" rel="noopener">Xem bản đồ</a>`:""}</p></div></div>
 <div class="ti"><span class="ic">${IC.cal}</span><div><b>Ngày rang ghi trên gói</b><p>Cà phê rang mộc, không tẩm, ghi ngày rang thật trên từng gói.</p></div></div>
@@ -503,7 +511,7 @@ function layout(){
 <section class="band how" id="cach-dat"><div class="wrap"><span class="eyebrow">Đặt trước 3 bước</span><h2>Cách đặt trước</h2><ol class="steps">
 <li>${STEP_ICONS[0]}<div><h3>Chọn món, bỏ giỏ</h3><p>Cà phê chọn kiểu xay: Xay pha phin hoặc Nguyên hạt. Không cần tạo tài khoản.</p></div></li>
 <li>${STEP_ICONS[1]}<div><h3>Điền tên, Zalo, email rồi bấm Đặt trước</h3><p>Chưa cần trả tiền. Đơn của bạn được ghi vào sổ của shop.</p></div></li>
-<li>${STEP_ICONS[2]}<div><h3>Khi mở bán, shop nhắn xác nhận</h3><p>Shop báo phí ship, cách trả tiền. Bạn đồng ý thì shop mới gửi hàng và thu tiền.</p></div></li></ol>
+<li>${STEP_ICONS[2]}<div><h3>Khi có giấy, shop nhắn xác nhận</h3><p>Shop báo phí ship, cách trả tiền. Bạn đồng ý thì shop mới gửi hàng và thu tiền.</p></div></li></ol>
 <div class="row" style="margin-top:26px"><a class="btn" href="#chon">Bắt đầu chọn món</a><a class="btn light" href="#chinh-sach">Chính sách giao hàng, đổi trả</a></div></div></section>
 <section class="band story" id="cau-chuyen"><div class="wrap"><div class="st"><div><span class="eyebrow">Chuyện nhà</span><h2>Từ Quảng Ngãi lên rẫy đất đỏ</h2>
 <p>Ba mẹ mình mang theo cái siêng của người miền Trung, lên Tây Nguyên khai hoang từng gốc cà phê đầu tiên. Bây giờ rẫy có thêm tiêu leo trụ, sầu riêng, điều và bơ.</p>
@@ -515,9 +523,9 @@ function layout(){
 <details><summary>${qi("grind")}Cà phê có những kiểu xay nào?</summary><p>Có 2 kiểu: Xay pha phin (hạt vừa) và Nguyên hạt (nhà có máy xay). Pha máy espresso thì chọn Nguyên hạt rồi xay theo máy. Bạn chọn ngay trên thẻ cà phê.</p><div class="row faqcta">${faqGo("cf","Chọn kiểu xay và đặt")}</div></details>
 <details><summary>${qi("durian")}Sầu riêng bán thế nào? Có cấp đông không?</summary><p>Shop không bán cơm cấp đông. Chỉ bán trái tươi theo ngày: trái chín rụng hoặc cắt khi đã già đạt chuẩn. Shop nhận đặt trước theo cỡ trái ghi trên thẻ sản phẩm, cân thật trước khi gửi, chuyển khoản trước khi giao. Trái rụng chỉ giao gần hoặc xe nhanh, đi xa dùng trái già.</p><div class="row faqcta"><a class="btn earth" href="#hom-nay">Xem mùa này nhà đang có</a>${faqGo("sr-thai","Đặt sầu riêng Thái")}${faqGo("sr-ri6","Đặt sầu riêng Ri6")}</div></details>
 <details><summary>${qi("swap")}Sầu riêng bị sượng, bị hư thì sao?</summary><p>Sầu riêng sượng, nhão, có sâu: nhắn Zalo hoặc Messenger trong 24 giờ kể từ khi nhận, kèm mã đơn và ảnh hoặc video lúc mở thùng. Shop đổi hoặc gửi bù, chịu phí ship.</p><div class="row faqcta"><a class="btn earth" href="#chinh-sach">Xem chính sách đổi trả</a></div></details>
-<details><summary>${qi("cal")}Đặt trước là sao? Khi nào có hàng?</summary><p>Hiện shop chỉ nhận đặt trước: chưa thu tiền. Có giấy đăng ký (dự kiến cuối tháng 12), shop báo trước và rang mẻ mới rồi giao. Khi mở bán, shop nhắn từng người xác nhận món, phí ship, cách trả tiền rồi mới gửi. Hàng theo mùa (bơ, sầu riêng, tiêu xanh, tiêu đỏ) thì tới mùa shop mới báo.</p><div class="row faqcta"><a class="btn earth" href="#chon">Chọn món đặt trước</a></div></details>
+<details><summary>${qi("cal")}Đặt trước là sao? Khi nào có hàng?</summary><p>Hiện shop chỉ nhận đặt trước: chưa thu tiền. Có giấy đăng ký (dự kiến cuối tháng 12), shop báo trước và rang mẻ mới rồi giao. Khi có giấy, shop nhắn từng người xác nhận món, phí ship, cách trả tiền rồi mới gửi. Hàng theo mùa (bơ, sầu riêng, tiêu xanh, tiêu đỏ) thì tới mùa shop mới báo.</p><div class="row faqcta"><a class="btn earth" href="#chon">Chọn món đặt trước</a></div></details>
 <details><summary>${qi("truck")}Bao lâu thì nhận được hàng? Phí giao bao nhiêu?</summary><p>Có giấy đăng ký (dự kiến cuối tháng 12), shop báo trước và rang mẻ mới rồi giao. Phí ship báo rõ trước khi chốt đơn, đơn trong TP.HCM giảm 50%. Nhiều người cùng địa chỉ có thể gộp 1 thùng. Sầu riêng trái rụng chỉ giao gần hoặc xe nhanh, đi xa dùng trái già.</p><div class="row faqcta"><a class="btn earth" href="#chinh-sach">Xem chính sách giao hàng</a></div></details>
-<details><summary>${qi("wallet")}Thanh toán thế nào?</summary><p>Bây giờ đặt trước chưa thu tiền. Khi mở bán: chuyển khoản, hoặc trả tiền khi nhận (COD). Nhận COD thì <b>xem ngoài, không bóc túi</b>: xem đúng món, đúng số ký, túi còn niêm phong rồi trả tiền. Sau khi nhận bạn vẫn khiếu nại được. Bơ, sầu riêng chuyển khoản trước. Đơn từ 1.000.000đ cọc 30%.</p><div class="row faqcta"><button class="btn earth" type="button" data-opencart="1">Mở giỏ và đặt trước</button><a class="btn ghost" href="#chon">Chọn thêm món</a></div></details>
+<details><summary>${qi("wallet")}Thanh toán thế nào?</summary><p>Bây giờ đặt trước chưa thu tiền. Khi có giấy: chuyển khoản, hoặc trả tiền khi nhận (COD). Nhận COD thì <b>xem ngoài, không bóc túi</b>: xem đúng món, đúng số ký, túi còn niêm phong rồi trả tiền. Sau khi nhận bạn vẫn khiếu nại được. Bơ, sầu riêng chuyển khoản trước. Đơn từ 1.000.000đ cọc 30%.</p><div class="row faqcta"><button class="btn earth" type="button" data-opencart="1">Mở giỏ và đặt trước</button><a class="btn ghost" href="#chon">Chọn thêm món</a></div></details>
 <details><summary>${qi("jar")}Bảo quản cà phê ra sao?</summary><p>Gấp kín miệng túi sau mỗi lần dùng, để nơi khô ráo, tránh nắng, không để tủ lạnh vì cà phê dễ hút mùi.</p><div class="row faqcta">${faqGo("cf","Đặt cà phê")}<a class="btn ghost" href="#goc-nha-vuon">Đọc thêm cách pha, cách giữ</a></div></details>
 </div><div class="askcard"><span class="utav">${logo()}</span><div class="tx"><b>Chưa thấy câu bạn cần?</b><span>Út trả lời ngay, hoặc nhắn người nhà qua Zalo.</span></div><div class="acts2"><button class="pillbtn solid" type="button" data-ut="1">${IC.chat} Hỏi Út</button><a class="pillbtn" href="${esc(zaloUrl())}" target="_blank" rel="noopener">${IC.phone} Zalo ${esc(S.phone)}</a></div></div><div class="kbcta"><div><b>Giao hàng, đổi trả, email</b><p class="small">Đọc kỹ trước khi đặt.</p></div><a class="btn ghost" href="#chinh-sach">Xem chính sách</a></div><div class="kbcta"><div><b>Muốn biết thêm cách pha, cách ăn, tin mới từ rẫy?</b><p class="small">Đọc các bài hướng dẫn trong Góc nhà vườn.</p></div><a class="btn earth" href="#goc-nha-vuon">Vào Góc nhà vườn</a></div></div></section>
 </main>
@@ -568,6 +576,21 @@ function renderChips(){
   const cats=["Tất cả",...CATS.filter(c=>live().some(p=>p.cat===c))];
   $("#chips").innerHTML=cats.map(c=>`<button class="chip" type="button" data-cat="${esc(c)}" aria-pressed="${c===filter}">${esc(c)}</button>`).join("");
 }
+
+/* ---------- Chọn nhanh cà phê 2 câu ---------- */
+let qk={b:"",n:""};
+const QB=[["phin","Pha phin","Xay pha phin"],["xay","Tự xay ở nhà (máy pha, máy xay)","Nguyên hạt"]];
+const QN=[["it","1–2 ly mỗi ngày",/500\s*g/i],["vua","3–4 ly mỗi ngày",/1\s*kg/i],["nhieu","Cả nhà, 5 ly trở lên",/3\s*kg/i]];
+function quickPick(){const p=prodOf("cf");if(!p||!buyable(p))return null;const b=QB.find(x=>x[0]===qk.b),n=QN.find(x=>x[0]===qk.n);if(!b||!n)return null;
+  let v=p.variants.findIndex(x=>n[2].test(x.label)&&x.price>0);if(v<0)v=Math.max(0,p.variants.findIndex(x=>x.price>0));
+  const o=p.options.includes(b[2])?b[2]:(p.options[0]||"");return {p,v,o,var:p.variants[v]}}
+function renderQuick(){const el=$("#quick");if(!el)return;const p=prodOf("cf");if(!p||!buyable(p)){el.innerHTML="";el.hidden=true;return}el.hidden=false;
+  const seg=(k,list,lbl)=>`<div class="seg" role="group" aria-label="${lbl}">${list.map(x=>`<button type="button" data-qk="${k}" data-qv="${x[0]}" aria-pressed="${qk[k]===x[0]}">${esc(x[1])}</button>`).join("")}</div>`;
+  const r=quickPick();
+  el.innerHTML=`<h3>Chưa biết chọn cà phê gói nào?</h3><p style="margin:0">Trả lời 2 câu, shop gợi ý gói hợp nhà bạn.</p>
+<div class="qq"><b>1. Bạn pha cà phê bằng gì?</b>${seg("b",QB,"Cách pha")}</div>
+<div class="qq"><b>2. Nhà uống bao nhiêu?</b>${seg("n",QN,"Lượng uống")}</div>
+${r?`<div class="qres" aria-live="polite"><p><b>Gợi ý: ${esc(r.p.name)} · ${esc(r.var.label)}${r.o?" · "+esc(r.o):""}</b></p><p>Giá ${fmt(r.var.price)}. Chưa cần trả tiền.</p>${/500\s*g/i.test(r.var.label)?"":"<p>Lần đầu mua? Bạn có thể lấy gói 500g để nếm trước.</p>"}<div class="row"><button class="btn earth" type="button" data-qbuy="1">Đặt trước gói này</button><button class="btn ghost" type="button" data-qreset="1">Chọn lại</button></div></div>`:""}`}
 function renderCards(){
   const ord={co:0,sap:1,het:2};
   const inCat=p=>filter==="Tất cả"||p.cat===filter;
@@ -671,11 +694,11 @@ function renderSheet(){
 <label class="chk"><input type="checkbox" id="fMail"${form.mailOk?" checked":""}><span>Tôi đồng ý nhận email từ ${esc(S.name)} về mùa bơ, sầu riêng, cà phê mới và cách dùng. Tôi có thể ngừng nhận bất cứ lúc nào.</span></label>
 <div class="fl"><label for="fAddr">Tỉnh/thành, địa chỉ nhận (không bắt buộc)</label><textarea id="fAddr" autocomplete="street-address">${esc(form.addr)}</textarea></div>
 <div class="fl"><label for="fNote">Ghi chú (không bắt buộc)</label><input id="fNote" value="${esc(form.note)}" placeholder="Giờ nhận hàng, lời nhắn…"></div>
-<div class="note">Đặt trước: chưa thu tiền, chưa hẹn ngày giao. Khi mở bán shop nhắn xác nhận rồi mới gửi. Nhận hàng COD: <b>xem ngoài, không bóc túi</b>. <a href="#chinh-sach" data-closesheet="1">Đọc chính sách giao hàng, đổi trả</a></div></form>`;
+<div class="note">Đặt trước: chưa thu tiền. Có giấy (dự kiến cuối tháng 12), shop báo trước và rang mẻ mới rồi giao. Nhận hàng COD: <b>xem ngoài, không bóc túi</b>. <a href="#chinh-sach" data-closesheet="1">Đọc chính sách giao hàng, đổi trả</a></div></form>`;
     F.innerHTML=`<div class="total"><span>${count()} món</span><b>${fmt(total())}</b></div>${shipLine()}<div class="row" style="flex-wrap:nowrap"><button class="btn ghost" type="button" id="backCart">Quay lại</button><button class="btn earth" type="submit" form="f" style="flex:1" id="placeBtn">Đặt trước</button></div>`;
   }else{
     B.innerHTML=`<div class="done"><h3>${done.sent?"Đã ghi đặt trước!":"Cảm ơn bạn!"}</h3><p style="margin:0">Mã đặt trước <span class="code">${done.code}</span></p>
-${done.sent?`<p class="small"><b>Shop đã ghi đặt trước của bạn.</b> Bạn chưa cần trả tiền. Khi mở bán, shop nhắn Zalo xác nhận món, phí ship và cách trả tiền rồi mới gửi hàng.</p>`:`<p class="small">Bấm gửi qua Zalo hoặc Messenger để shop ghi đặt trước. Nút gửi tự chép nội dung, bạn chỉ cần dán vào khung chat. Bạn chưa cần trả tiền.</p>`}
+${done.sent?`<p class="small"><b>Shop đã ghi đặt trước của bạn.</b> Bạn chưa cần trả tiền. Khi có giấy, shop nhắn Zalo xác nhận món, phí ship và cách trả tiền rồi mới gửi hàng.</p>`:`<p class="small">Bấm gửi qua Zalo hoặc Messenger để shop ghi đặt trước. Nút gửi tự chép nội dung, bạn chỉ cần dán vào khung chat. Bạn chưa cần trả tiền.</p>`}
 <pre class="msg" id="orderMsg">${esc(orderText())}</pre>${(()=>{const ps=(S.posts||[]).filter(x=>done.items.some(i=>i.id===x.pid)).slice(0,3);return ps.length?`<div class="readmore"><b>Trong lúc chờ, bạn đọc trước:</b>${ps.map(x=>`<a href="#bai-${esc(x.id)}" data-closesheet="1">${esc(x.title)}</a>`).join("")}<a href="#chinh-sach" data-closesheet="1">Chính sách giao hàng, đổi trả</a></div>`:""})()}</div>`;
     F.innerHTML=`<div class="acts"><a class="btn ${done.sent?"ghost":""}" href="${esc(zaloUrl())}" target="_blank" rel="noopener" data-copyorder="1">${done.sent?"Nhắn Zalo cho shop (không bắt buộc)":"Gửi đặt trước qua Zalo"}</a>${safeUrl(S.messenger)?`<a class="btn ghost" href="${esc(S.messenger)}" target="_blank" rel="noopener" data-copyorder="1">Gửi qua Messenger</a>`:""}<div class="row between"><button class="link" type="button" id="copyOrder">Sao chép</button><button class="link" type="button" id="again">Đặt thêm món khác</button></div></div>`;
   }
@@ -747,7 +770,7 @@ const UTI=[
   r:()=>({t:[V("Dạ nguyên chất 100% nghen {ac}. Cà phê nhà {em} rang mộc, không trộn bắp, đậu, không tẩm bơ, đường hay hương liệu. Ngày rang ghi thiệt trên từng gói.","Yes – 100% coffee. No corn, beans, butter, sugar or flavouring, and the real roast date is on every bag."),V("Đơn đầu tiên được tặng 1 túi nếm 25g. {Ac} nếm túi nhỏ trước khi mở túi lớn nha.","Your first order comes with a 25g tasting pack, so you can taste before opening the big bag.")],chips:CHIPS()})},
  {re:[[/\bship\b|giao hang|van chuyen|bao lau|may ngay|bao gio (nhan|toi|den|giao)|khi nao (nhan|toi|giao)|phi giao|delivery|shipping|how long|deliver/,3]],r:()=>({t:[V("Dạ nhà vườn gửi toàn quốc. Có giấy đăng ký (dự kiến cuối tháng 12), shop báo trước và rang mẻ mới rồi giao nghen.","We deliver anywhere in Vietnam. Once our business registration is ready (expected end of December), we'll tell you first and roast a fresh batch before shipping."),shipTxt()],chips:CHIPS()})},
  {re:[[/thanh toan|chuyen khoan|\bcod\b|tra tien|\bqr\b|payment|\bpay\b|bank transfer|cash on delivery/,3]],
-  r:()=>({t:[V("Dạ hiện shop nhận đặt trước, chưa thu tiền nghen. Khi mở bán, shop nhắn xác nhận rồi mới thu: chuyển khoản hoặc trả tiền khi nhận (COD). Nhận COD thì xem ngoài, không bóc túi: coi đúng món, đúng số ký, túi còn niêm phong rồi trả. Bơ, sầu riêng chuyển khoản trước.","Right now we only take pre-orders – no payment yet. When sales open we confirm with you first, then you pay by bank transfer or cash on delivery (check the outside of the package; bags stay sealed). Avocado and durian are paid by transfer first."),V("{Em} không bao giờ hỏi mật khẩu hay mã OTP của {ac} đâu nha.","We will never ask for your password or OTP code.")]})},
+  r:()=>({t:[V("Dạ hiện shop nhận đặt trước, chưa thu tiền nghen. Khi có giấy, shop nhắn xác nhận rồi mới thu: chuyển khoản hoặc trả tiền khi nhận (COD). Nhận COD thì xem ngoài, không bóc túi: coi đúng món, đúng số ký, túi còn niêm phong rồi trả. Bơ, sầu riêng chuyển khoản trước.","Right now we only take pre-orders – no payment yet. Once our business registration is ready (expected end of December), we confirm with you first, then you pay by bank transfer or cash on delivery (check the outside of the package; bags stay sealed). Avocado and durian are paid by transfer first."),V("{Em} không bao giờ hỏi mật khẩu hay mã OTP của {ac} đâu nha.","We will never ask for your password or OTP code.")]})},
  {re:[[/pha phin|cach pha|pha sao|pha the nao|bao nhieu gam|bao nhieu ly|ti le|ty le|how to (brew|make)|recipe|\bbrew/,3],[/\bphin\b/,2]],
   r:()=>({t:[V("Dạ cách nhà {em} pha phin nè:\n1. 20–25g cà phê cho 1 phin (khoảng 2 muỗng đầy).\n2. Rót chút nước sôi cho cà phê nở 30 giây.\n3. Rót đầy, đậy nắp, chờ 4–5 phút.","How we brew with a phin:\n1. 20–25g coffee per phin (about 2 heaped spoons).\n2. Pour a little hot water and let it bloom for 30 seconds.\n3. Fill up, cover and wait 4–5 minutes."),V("{Ac} thích đậm thì tăng cà phê chứ đừng tăng nước nghen.","For a stronger cup, add more coffee rather than more water.")]})},
  {re:[[/\bxay\b|nguyen hat|ca phe bot|bot ca phe|pha may|espresso|may pha|grind|whole bean/,3]],
@@ -761,7 +784,7 @@ const UTI=[
  {re:[[/cua hang|\bghe\b|tham vuon|tham ray|den lay|lay truc tiep|dia chi shop|visit|pick up/,3]],r:()=>({t:[V("Dạ nhà vườn bán online, giao tận nhà toàn quốc nghen. {Ac} muốn ghé thì nhắn "+gS()+" hỏi trước giúp {em} ạ.","We sell online and deliver nationwide. To visit, please ask "+gS()+" first.")],hand:true})},
  {re:[[/nguon goc|o dau|tu dau|vuon o|ray o|tay nguyen|quang ngai|ai trong|nha trong|origin|who grows|where .*(from|grown)/,3]],r:()=>({t:[V("Dạ nhà {em} gốc Quảng Ngãi, lên Tây Nguyên làm rẫy"+(S.area?" ở "+S.area:"")+". Cà phê, tiêu, sầu riêng, điều, bơ đều nhà tự trồng, tự hái nghen.","We're a family from Quảng Ngãi farming in Vietnam's Central Highlands"+(S.area?" ("+S.area+")":"")+". Everything is grown and picked by us.")]})},
  {re:[[/dat truoc|mo ban|dat hang|dat sao|dat the nao|mua sao|mua the nao|cach mua|cach dat|lam sao mua|\border\b|how (do i|to|can i) (buy|order)|checkout/,3]],
-  r:()=>({t:[V('Dạ hiện shop nhận đặt trước, chưa thu tiền nghen:\n1. Bấm "Thêm vào giỏ" ở món muốn mua (cà phê thì chọn kiểu xay).\n2. Bấm "Giỏ" → "Tiếp tục đặt trước" → điền tên, Zalo, email nếu muốn.\n3. Bấm "Đặt trước", shop ghi vào sổ.\nKhi mở bán, shop nhắn {ac} xác nhận món, phí ship rồi mới gửi và thu tiền.','Right now we take pre-orders, no payment yet:\n1. Tap "Add to cart" (pick a grind for coffee).\n2. Open the cart, continue, fill in your name, Zalo/phone and email if you like.\n3. Tap the pre-order button. When sales open we confirm with you before sending or charging.')],chips:[goShop,{l:"Mở giỏ hàng",cart:1}]})},
+  r:()=>({t:[V('Dạ hiện shop nhận đặt trước, chưa thu tiền nghen:\n1. Bấm "Thêm vào giỏ" ở món muốn mua (cà phê thì chọn kiểu xay).\n2. Bấm "Giỏ" → "Tiếp tục đặt trước" → điền tên, Zalo, email nếu muốn.\n3. Bấm "Đặt trước", shop ghi vào sổ.\nKhi có giấy, shop nhắn {ac} xác nhận món, phí ship rồi mới gửi và thu tiền.','Right now we take pre-orders, no payment yet:\n1. Tap "Add to cart" (pick a grind for coffee).\n2. Open the cart, continue, fill in your name, Zalo/phone and email if you like.\n3. Tap the pre-order button. Once our business registration is ready (expected end of December), we confirm with you before sending or charging.')],chips:[goShop,{l:"Mở giỏ hàng",cart:1}]})},
  {re:[[/gap chi|chi giang|gap shop|gap nguoi|nhan vien|chu shop|goi dien|so dien thoai|hotline|\bzalo\b|talk to|speak to|human|owner|phone number|call/,4]],
   r:()=>({t:[V(`Dạ hotline, Zalo của shop là ${S.phone} nghen. {Ac} bấm nút dưới là nhắn thẳng cho ${gS()}, trả lời trong khung 8:00–21:30.`,`Our hotline / Zalo is ${S.phone}. Tap below to message ${gS()} – replies between 8:00 and 21:30.`)],hand:true})},
  {re:[[/ghe ray|ve nha|hop thu|dung thu|combo|\bthung\b|trial|sampler|bundle/,4]],r:()=>listReply(live().filter(p=>p.cat==="Hộp thử & combo"),V("Dạ hộp thử và combo nhà {em} nè:","Our trial boxes and bundles:"))},
@@ -895,7 +918,10 @@ async function upload(f){if(f.size>20*1024*1024){toast("Ảnh lớn quá 20 MB, 
 document.addEventListener("click",e=>{
   const t=e.target.closest("button,a");if(!t)return;
   const ds=t.dataset;
-  if(ds.cat){filter=ds.cat;renderChips();renderCards()}
+  if(ds.qk){qk[ds.qk]=ds.qv;renderQuick()}
+  else if(ds.qreset){qk={b:"",n:""};renderQuick()}
+  else if(ds.qbuy){const r=quickPick();if(r){const k={v:r.v,o:r.o,qty:1};pick.cf=k;const ex=cart.find(i=>i.id==="cf"&&i.v===k.v&&i.o===k.o);ex?ex.qty+=1:cart.push({id:"cf",v:k.v,o:k.o,qty:1});saveCart();done=null;renderCards();openSheet("info");setTimeout(()=>$("#fName")&&!$("#fName").value&&$("#fName").focus(),80)}}
+  else if(ds.cat){filter=ds.cat;renderChips();renderCards()}
   else if(ds.v){pick[ds.v].v=+ds.i;renderCards()}
   else if(ds.o){pick[ds.o].o=ds.val;t.parentNode.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===t))}
   else if(ds.q){const k=pick[ds.q];k.qty=Math.max(1,Math.min(50,k.qty+ +ds.d));$("#q-"+ds.q).textContent=k.qty}
@@ -986,8 +1012,8 @@ ${more.length?`<h3 style="margin-top:12px">Bài cùng mục</h3><div class="post
 }
 function renderPolicy(){
   $("#kbWrap").innerHTML=`<article class="art pol"><a class="link back" href="#top">← Về trang bán hàng</a><span class="eyebrow">Chính sách</span><h1>Đặt trước, giao hàng, đổi trả</h1>
-<h2>Đặt trước</h2><ul><li>Hiện shop nhận đặt trước: chưa thu tiền, chưa hẹn ngày giao cụ thể.</li><li>Bạn để lại tên, Zalo hoặc số điện thoại, email (nếu muốn) và món muốn mua.</li><li>Khi mở bán, shop nhắn từng người xác nhận món, phí ship, cách trả tiền rồi mới gửi hàng và thu tiền.</li><li>Khi mở bán, đơn từ 1.000.000đ cọc 30%.</li></ul>
-<h2>Giá và thanh toán</h2><ul><li>Giá ghi trên web, chưa gồm ship.</li><li>Khi mở bán: chuyển khoản hoặc trả tiền khi nhận (COD).</li><li>Bơ, sầu riêng: chuyển khoản trước.</li></ul>
+<h2>Đặt trước</h2><ul><li>Hiện shop nhận đặt trước: chưa thu tiền, chưa hẹn ngày giao cụ thể.</li><li>Bạn để lại tên, Zalo hoặc số điện thoại, email (nếu muốn) và món muốn mua.</li><li>Khi có giấy, shop nhắn từng người xác nhận món, phí ship, cách trả tiền rồi mới gửi hàng và thu tiền.</li><li>Khi có giấy, đơn từ 1.000.000đ cọc 30%.</li></ul>
+<h2>Giá và thanh toán</h2><ul><li>Giá ghi trên web, chưa gồm ship.</li><li>Khi có giấy: chuyển khoản hoặc trả tiền khi nhận (COD).</li><li>Bơ, sầu riêng: chuyển khoản trước.</li></ul>
 <h2>Giao và nhận hàng</h2><ul><li>Có giấy đăng ký (dự kiến cuối tháng 12), shop báo trước và rang mẻ mới rồi giao. Nhận đặt trước. Đơn giao trong TP.HCM giảm 50% phí ship. Phí ship báo rõ trước khi chốt đơn.</li><li>Nhiều người cùng địa chỉ có thể gộp 1 thùng.</li><li>Khi nhận COD: <b>xem ngoài, không bóc túi</b>. Bạn xem đúng món, đúng số ký, túi còn niêm phong rồi trả tiền. Đơn ship ghi: "Cho xem ngoài, không bóc túi, không dùng thử".</li><li>Sau khi nhận, bạn vẫn có quyền khiếu nại.</li><li>Sầu riêng trái rụng chỉ giao gần hoặc xe nhanh. Đi xa dùng trái già.</li><li>Đơn đầu tiên của mỗi khách được tặng 1 túi nếm 25g.</li></ul>
 <h2>Đổi trả</h2><h3>Shop đổi hoặc gửi bù miễn phí khi:</h3><ul><li>Giao sai món, sai kiểu xay, thiếu số ký.</li><li>Hàng bị mốc, hư, rách túi, dập do vận chuyển.</li><li>Hàng không đúng như shop đã giới thiệu.</li><li>Sầu riêng sượng, nhão, có sâu.</li></ul>
 <p><b>Cách báo:</b> nhắn Zalo hoặc Messenger, kèm mã đơn và ảnh hoặc video lúc mở thùng. Hàng khô báo trong <b>3 ngày</b>, trái tươi trong <b>24 giờ</b> kể từ khi nhận.</p>
@@ -1008,7 +1034,7 @@ function route(){
 /* ---------- khởi động ---------- */
 $("#root").innerHTML=layout();
 $("#veil").addEventListener("click",closeSheet);
-loadShip();renderToday();renderNews();renderChips();renderCards();renderReviews();renderGallery();renderCount();route();window.addEventListener("hashchange",route);
+loadShip();renderToday();renderNews();renderChips();renderQuick();renderCards();renderReviews();renderGallery();renderCount();route();window.addEventListener("hashchange",route);
 if(window.claude&&window.claude.use){
   Promise.all([window.claude.use("artifact").catch(()=>null),window.claude.use("assets").catch(()=>null)]).then(([a,s])=>{artifactCap=a;assetsCap=s;if(a&&s){const go=()=>{if(location.hash==="#quan-tri"&&!draft)openEditor()};window.addEventListener("hashchange",go);go()}});
 }
